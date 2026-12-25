@@ -23,8 +23,19 @@ def serve(root=ROOT):
     return f"http://127.0.0.1:{s.server_port}"
 
 
+def launch(p, args=()):
+    """Playwright's own Chromium, or else the Chrome that is already on this computer"""
+    for kw in ({}, {"channel": "chrome"}):
+        try:
+            return p.chromium.launch(args=FLAGS + list(args), **kw)
+        except Exception as e:
+            if "Executable doesn't exist" not in str(e) and "is not found" not in str(e):
+                raise
+    raise SystemExit("No browser to draw with. Run this once: playwright install chromium")
+
+
 def page(p, url, width=900, height=900, scale=1):
-    b = p.chromium.launch(args=FLAGS)
+    b = launch(p)
     pg = b.new_page(viewport={"width": width, "height": height}, device_scale_factor=scale)
     pg.on("pageerror", lambda e: print("page error:", e))
     pg.on("console", lambda m: print("page:", m.text[:400]) if m.type == "error" and "fonts" not in m.text else None)

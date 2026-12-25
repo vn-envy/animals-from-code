@@ -66,10 +66,11 @@ zip -r animals-from-code.zip . -x '.git/*' 'glb/*' 'media/*' 'film/*' 'library/a
 7. **Movement.** No recorded clips. Feet plant themselves, springs carry the rest.
 8. **Place and voice.** Backdrops painted in NumPy, calls from a model of a throat.
 
-One animal builds in 1 to 6 seconds, all 31 in about a minute, and the same script always gives the same file.
+One animal takes a few seconds, all 31 about a minute, and the same script always gives the same file.
 
 ```
 pip install -r requirements.txt
+playwright install chromium         # only for pictures and GLB export
 python3 sculpt/build.py fox
 python3 tools/preview.py fox
 ```

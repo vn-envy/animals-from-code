@@ -49,7 +49,7 @@ If `library/animals/` is empty, this is the small version of the skill: run `pyt
 ## The loop for making one
 
 ```
-python3 sculpt/build.py fox         # 1 to 4 seconds
+python3 sculpt/build.py fox         # a few seconds
 python3 tools/check.py fox          # holes, bare patches
 python3 tools/preview.py fox        # eight views in preview/fox.jpg: open it and look
 python3 tools/preview.py fox --move trick
