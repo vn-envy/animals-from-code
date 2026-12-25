@@ -1,4 +1,4 @@
-"""Renders the launch film, one file per scene, then joins them.
+"""Renders the launch film, one file per scene. film/join.py puts them together.
 
 python3 film/stages.py                 once, for the data
 python3 film/render.py hook tiger      these scenes, into film/out/
@@ -38,7 +38,7 @@ CLIPS = [
     ("penguin", "film.acts.star", "Penguin", "Slides on its belly"),
 ]
 # how far the camera steps back and up, for the tall ones
-BACK = dict(dog=(0.35, 0.05), cat=(0.35, 0.06), panda=(0.25, 0.03), elephant=(1.7, 0.42), lion=(0.7, 0.14), dolphin=(0.6, 0.1))
+BACK = dict(dog=(0.35, 0.05), cat=(0.35, 0.06), panda=(0.75, 0.14), elephant=(1.7, 0.42), lion=(0.7, 0.14), dolphin=(0.6, 0.1))
 CLIP = 2.5
 
 

@@ -21,11 +21,20 @@
   film.acts = acts;
   film.start = async (kind, before = 6.5) => { film.on = false; if (kind !== app.kind) await app.choose(kind); film.on = true; run(before); app.actor.acts = []; app.actor.idleAt = 9; run(0.5); P = {}; T = 0; finger = null; };
   film.frame = (act, name, what, q = 0.92) => {
-    act(T); run(1 / 30); if (!q) { T += 1 / 30; return null; } if (film.back) { app.camera.translateZ(film.back[0]); app.camera.position.y += film.back[1]; app.camera.updateMatrixWorld(); } app.render(); x.drawImage(stage(), 0, 0, W, H);
+    act(T); run(1 / 30); // both in the page's own camera, so the finger lands where it should
+    const cam = app.camera, from = cam.position.clone(); let mark = finger && finger.at;
+    if (film.back) {
+      const touched = mark && mark !== STAR && cam.position.clone().set((mark[0] / W) * 2 - 1, 1 - (mark[1] / H) * 2, 0.5).unproject(cam).sub(from).normalize().multiplyScalar(app.dist * 0.85).add(from);
+      cam.translateZ(film.back[0]); cam.position.y += film.back[1]; cam.updateMatrixWorld();
+      if (touched) mark = app.toScreen(touched);
+    }
+    if (q) app.render();
+    cam.position.copy(from); cam.updateMatrixWorld();
+    if (!q) { T += 1 / 30; return null; } x.drawImage(stage(), 0, 0, W, H);
     const g = x.createLinearGradient(0, H, 0, H * 0.72); g.addColorStop(0, 'rgba(0,0,0,.55)'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(0, H * 0.7, W, H * 0.3);
     const a = ease(span(T, 0, 0.25)); x.save(); x.globalAlpha = a; x.fillStyle = '#fff'; x.textAlign = 'left'; x.font = '800 96px Bric'; x.letterSpacing = '-2.5px'; x.fillText(name, 98, 968); x.font = '500 38px Bric'; x.letterSpacing = '0px'; x.fillText(what, 102, 1022); x.restore();
     if (act === acts.star) { x.save(); x.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--accent'); const d = finger.down ? 5 : 0; x.beginPath(); x.arc(STAR[0], STAR[1] + d, 62, 0, 7); x.fill(); x.fillStyle = '#fff'; x.beginPath(); for (let i = 0; i < 10; i++) { const r = i % 2 ? 15 : 34, t = i * Math.PI / 5 - Math.PI / 2; x.lineTo(STAR[0] + Math.cos(t) * r, STAR[1] + d + Math.sin(t) * r); } x.closePath(); x.fill(); x.restore(); }
-    if (finger && finger.a > 0) { const r = finger.down ? 34 : 44; x.save(); x.globalAlpha = finger.a; x.beginPath(); x.arc(...finger.at, r, 0, 7); x.fillStyle = finger.down ? 'rgba(255,255,255,.55)' : 'rgba(255,255,255,.25)'; x.fill(); x.lineWidth = 5; x.strokeStyle = '#fff'; x.shadowColor = 'rgba(0,0,0,.4)'; x.shadowBlur = 12; x.stroke(); x.restore(); }
+    if (finger && finger.a > 0) { const r = finger.down ? 34 : 44; x.save(); x.globalAlpha = finger.a; x.beginPath(); x.arc(mark[0], mark[1], r, 0, 7); x.fillStyle = finger.down ? 'rgba(255,255,255,.55)' : 'rgba(255,255,255,.25)'; x.fill(); x.lineWidth = 5; x.strokeStyle = '#fff'; x.shadowColor = 'rgba(0,0,0,.4)'; x.shadowBlur = 12; x.stroke(); x.restore(); }
     T += 1 / 30; return q ? cv.toDataURL('image/jpeg', q).slice(23) : null;
   };
 })();

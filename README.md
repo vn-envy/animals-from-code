@@ -8,7 +8,7 @@ MIT. Use them in games, films, products, classrooms. Keep the licence notice in 
 
 **[Watch the 85-second film](media/launch.mp4)**: how each one is made, then what it does when you touch it.
 
-![A tiger being built: shapes, one blended body, mesh, bones, paint, fur](media/build.webp)
+![A tiger being built: shapes, one blended body, mesh, bones, paint, fur, eyes, movement](media/build.webp)
 
 ## Take what you need
 
@@ -77,7 +77,7 @@ python3 tools/preview.py fox
 
 The 31 are listed in [references/animals.md](references/animals.md).
 
-The film is made the same way: `film/` draws it frame by frame and plays its music.
+The film is made the same way. `film/stages.py`, `film/render.py`, `film/music.py` and `film/join.py`, in that order, draw it frame by frame, write its music and put it together. That takes about an hour and a half on two processor cores.
 
 ## What to know before you rely on it
 
