@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Animal library</title>
+<meta name="description" content="Thirty-one lifelike animals modelled, painted, animated and voiced in code. MIT licensed.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap">
+<style>
+:root{--ink:#173a1c;--accent:#3f8f2e;--sky:#8cc8ea;--paper:#fffdf6;--text:#2b2a24;color-scheme:light}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:var(--sky);color:var(--text);font:600 17px/1.35 "Baloo 2",ui-rounded,"Nunito",system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+button{font:inherit;color:inherit;border:0;padding:0;background:none;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--text);outline-offset:3px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+#stage{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
+.wipe{position:fixed;left:50%;top:50%;width:260vmax;height:260vmax;margin:-130vmax;border-radius:50%;background:var(--accent);transform:scale(0);pointer-events:none;z-index:6}
+.wait{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;opacity:0;transition:opacity .15s;z-index:7}
+.wait.on{opacity:1;transition:opacity .25s .2s}
+.wait img{width:132px;height:132px;border-radius:50%;border:6px solid var(--paper);object-fit:cover;animation:breathe 1.2s ease-in-out infinite alternate}
+@keyframes breathe{to{transform:scale(1.07)}}
+.top{position:fixed;inset:0 0 auto;padding:calc(env(safe-area-inset-top) + 14px) 18px 0;pointer-events:none;z-index:4;color:var(--ink);padding-bottom:70px;background:linear-gradient(rgba(var(--veil,255,255,250),.62),rgba(var(--veil,255,255,250),.42) 55%,rgba(var(--veil,255,255,250),0))}
+h1{margin:0;font-size:clamp(44px,14vw,64px);line-height:.95;font-weight:800;letter-spacing:-.01em;text-wrap:balance}
+h1.long{font-size:clamp(34px,10.4vw,54px)}
+#where{margin:4px 0 0;font-size:18px;font-weight:700}
+
+.bottom{position:fixed;inset:auto 0 0;padding:0 12px calc(env(safe-area-inset-bottom) + 12px);display:grid;gap:10px;z-index:4;pointer-events:none}
+.talk{display:flex;align-items:center;gap:10px;min-height:60px}
+.round{flex:none;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;pointer-events:auto}
+.round svg{width:32px;height:32px}
+#star{background:var(--accent);color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.2)}
+#star:active{transform:translateY(3px);box-shadow:none}
+#say{display:flex;align-items:center;min-height:52px;padding:8px 18px;border-radius:26px;background:var(--paper);line-height:1.22;box-shadow:0 2px 0 rgba(0,0,0,.12);text-wrap:balance}
+nav{display:flex;align-items:center;background:var(--paper);border-radius:42px;box-shadow:0 3px 0 rgba(0,0,0,.12);pointer-events:auto;overflow:hidden}
+#all{width:58px;height:58px;margin:8px 4px 8px 8px;background:color-mix(in srgb,var(--accent) 16%,var(--paper));color:var(--text)}
+#all svg{width:28px;height:28px}
+#pick{display:flex;gap:7px;padding:8px 12px 8px 4px;overflow-x:auto;overscroll-behavior:contain;touch-action:pan-x;scrollbar-width:none;position:relative}
+#pick::-webkit-scrollbar{display:none}
+#pick button{flex:none;width:62px}
+.ring{display:block;position:relative;aspect-ratio:1;border-radius:50%;border:4px solid transparent;transition:border-color .2s}
+.ring img{width:100%;height:100%;display:block;border-radius:50%;object-fit:cover;pointer-events:none;background:#e8e4d6}
+[aria-current=true] .ring{border-color:var(--accent)}
+[data-k]:active .ring{transform:scale(.93)}
+.heart{display:none;position:absolute;right:-3px;bottom:-3px;width:36%;fill:#d8354a;stroke:var(--paper);stroke-width:2.6;stroke-linejoin:round;paint-order:stroke}
+.friend .heart{display:block}
+
+#library{width:100%;max-width:560px;height:100%;max-height:100%;margin:0 auto;padding:0;border:0;background:var(--paper);color:var(--text);overflow:hidden}
+#library[open]{display:flex;flex-direction:column}
+#library::backdrop{background:rgba(20,24,20,.55)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(env(safe-area-inset-top) + 12px) 12px 10px 18px}
+.bar h2{margin:0;font-size:29px;line-height:1.05;font-weight:800}
+#count{margin:2px 0 0;font-size:16px}
+#close{width:54px;height:54px;background:#ece7d8}
+#shelves{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:0 14px calc(env(safe-area-inset-bottom) + 24px)}
+#shelves h3{margin:18px 4px 8px;font-size:21px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:12px 8px}
+.grid button{display:grid;gap:3px;align-content:start;text-align:center;font-size:15px;line-height:1.15}
+
+#start{position:fixed;inset:auto 0 0;padding:26px 22px calc(env(safe-area-inset-bottom) + 24px);background:var(--paper);border-radius:34px 34px 0 0;text-align:center;z-index:5;transition:transform .45s cubic-bezier(.5,0,.2,1)}
+#start.gone{transform:translateY(110%);visibility:hidden;transition:transform .45s cubic-bezier(.5,0,.2,1),visibility 0s .45s}
+#start p{margin:0 auto 18px;max-width:20em;font-size:19px;text-wrap:balance}
+#go{width:100%;max-width:340px;min-height:66px;border-radius:33px;background:var(--accent);color:#fff;font-size:25px;font-weight:700;box-shadow:0 5px 0 color-mix(in srgb,var(--accent) 65%,#000)}
+#go:active{transform:translateY(4px);box-shadow:0 1px 0 color-mix(in srgb,var(--accent) 65%,#000)}
+#start small{display:block;margin-top:16px;font-size:16px}
+@media(orientation:landscape) and (max-height:520px){.bottom{left:auto;width:min(46vw,420px);padding-right:calc(env(safe-area-inset-right) + 12px)}h1,h1.long{font-size:38px}#where{font-size:16px}#pick button{width:52px}.round{width:52px;height:52px}#all{width:48px;height:48px}.top{padding-left:calc(env(safe-area-inset-left) + 18px)}#start{padding-top:16px;padding-bottom:16px}#start p{margin-bottom:10px;max-width:none}#go{min-height:54px}#start small{margin-top:10px}}
+@media(min-width:700px){.bottom{left:50%;transform:translateX(-50%);width:min(560px,100%)}}
+@media(min-width:700px) and (orientation:landscape) and (max-height:520px){.bottom{left:auto;transform:none;width:min(46vw,420px)}}
+</style>
+</head>
+<body>
+<canvas id="stage" tabindex="0" aria-label="3D animal. Tap or stroke it, and drag the snack to its mouth. Keys: arrows change animal, space makes it call, F feeds it, S shows what it is known for."></canvas>
+<div class="top"><h1 id="name">Cow</h1><p id="where"></p></div>
+
+<div class="bottom" id="controls" hidden>
+<div class="talk"><button class="round" id="star" aria-label="Show what this animal is known for"><svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.7 6.2.8-4.6 4.3 1.2 6.2L12 17l-5.5 3 1.2-6.2L3.1 9.5l6.2-.8z"/></svg></button><div id="say" role="status"><span id="words"></span></div></div>
+<nav aria-label="Animals"><button class="round" id="all" aria-label="See all animals"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="6.5" cy="6.5" r="4"/><circle cx="17.5" cy="6.5" r="4"/><circle cx="6.5" cy="17.5" r="4"/><circle cx="17.5" cy="17.5" r="4"/></svg></button><div id="pick"></div></nav></div>
+
+<dialog id="library" aria-labelledby="libname"><div class="bar"><div><h2 id="libname">Animal library</h2><p id="count"></p></div><button class="round" id="close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="shelves"></div></dialog>
+
+<section id="start"><p id="intro">Stroke them, feed them, and tap the star to see what they’re known for.</p><button id="go" disabled>Waking up…</button><small>Swipe sideways to meet the next animal.</small></section>
+<div class="wipe" id="wipe" aria-hidden="true"></div><div class="wait" id="wait" aria-hidden="true"><img id="face" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="></div>
+<script type="importmap">{"imports":{"three":"./js/lib/three.module.min.js"}}</script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

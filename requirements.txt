@@ -1,0 +1,8 @@
+# making animals and backgrounds
+numpy>=1.24
+scipy>=1.10
+scikit-image>=0.21
+fast-simplification>=0.1.7
+opencv-python-headless>=4.8
+# pictures, checks in a browser, GLB export
+playwright>=1.40

@@ -1,0 +1,14 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Launch film</title>
+<style>
+  @font-face { font-family: Bric; src: url(fonts/bricolage-grotesque-latin-wght-normal.woff2); font-weight: 200 800; }
+  @font-face { font-family: Mart; src: url(fonts/martian-mono-latin-400-normal.woff2); }
+  body { margin: 0; background: #111; }
+  canvas { display: block; width: 100%; }
+  #gl { display: none; }
+</style>
+<canvas id="c" width="1920" height="1080"></canvas>
+<canvas id="gl" width="1920" height="1080"></canvas>
+<script type="importmap">{"imports":{"three":"../library/js/lib/three.module.min.js"}}</script>
+<script type="module" src="film.js"></script>
