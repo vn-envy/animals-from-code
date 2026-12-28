@@ -14,8 +14,10 @@ export class Spring {
     this.v = 0;
   }
   step(to, dt) {
-    const h = dt / 2;
-    for (let i = 0; i < 2; i++) {
+    // steps small enough for a stiff spring: on a slow phone (30 fps or less) two were too few, and the jaw flew apart
+    const n = Math.max(2, Math.ceil((dt * this.w) / 0.45)),
+      h = dt / n;
+    for (let i = 0; i < n; i++) {
       this.v += (this.w * this.w * (to - this.x) - 2 * this.z * this.w * this.v) * h;
       this.x += this.v * h;
     }
